@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Demo</title>
+        <link rel="stylesheet" href="css/master.css">
+    </head>
+
+    <body>
+        <div id="gameContainer">
+            <div id="stats">
+                <h2>Statistics</h2>
+                <div class="stat">
+                    <span>Hit</span>
+                    <span id="stat-hit">0</span>
+                </div>
+                <div class="stat">
+                    <span>Missed</span>
+                    <span id="stat-missed">0</span>
+                </div>
+                <div class="stat">
+                    <span>Total</span>
+                    <span id="stat-total">0</span>
+                </div>
+                <div class="stat">
+                    <span>Accuracy</span>
+                    <span id="stat-percentage">0.0%</span>
+                </div>
+            </div>
+
+            <div id="toolTip"></div>
+            <div id="crosshair"></div>
+            <div id="dialogueBox" class="dialogue-box">
+                <h3 id="dialogueName"></h3>
+                <p id="dialogueText"></p>
+            </div>
+        </div>
+        <script type="module" src="js/main.js"></script>
+    </body>
+</html>

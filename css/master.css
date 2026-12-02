@@ -1,0 +1,146 @@
+*, *::before, *::after {
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#toolTip {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+
+    padding: 12px;
+    border-radius: 8px;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+
+    font-size: 24px;
+    white-space: nowrap;
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+#toolTip.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 16px;
+    height: 16px;
+
+    pointer-events: none;
+    z-index: 10;
+}
+#crosshair::before, #crosshair::after {
+    content: "";
+    position: absolute;
+    background-color: white;
+    border: 1px solid black;
+}
+#crosshair::before {
+    width: 2px;
+    height: 16px;
+    left: 7px;
+}
+#crosshair::after {
+    width: 16px;
+    height: 2px;
+    top: 7px;
+}
+
+.dialogue-box {
+    display: none;
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 60%;
+    max-width: 800px;
+
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid white;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 20px;
+    text-align: center;
+
+    z-index: 1000;
+}
+#dialogueName {
+    margin: 0 20px;
+    padding: 10px;
+    border-bottom: 1px solid rgb(169, 169, 169);
+}
+#dialogueText {
+    text-align: center;
+    padding: 20px;
+}
+
+#stats {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 220px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 10px;
+    color: rgb(240, 240, 255);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+}
+#stats h2 {
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    color: rgb(255, 255, 255);
+    font-size: 25px;
+    text-align: center;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+#stats .stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 20px;
+}
+#stats .stat span:last-child {
+    font-weight: bold;
+    font-size: 20px
+}
+#stat-hit {
+    color: #78ff3e;
+}
+#stat-missed {
+    color: #ff5151;
+}
+#stat-percentage {
+    color: red;
+}
